@@ -21,6 +21,11 @@ describe('input === output', () => {
 		const output = await render(parse(input));
 		expect(output).toEqual(input);
 	});
+	it('keeps text before a comment', async () => {
+		const input = `<p>a<!-- one -->b<!-- two --><b>c</b>d<!-- three --></p>e<!-- four -->f`;
+		const output = await render(parse(input));
+		expect(output).toEqual(input);
+	});
 	it('works for text', async () => {
 		const input = `Hmm...`;
 		const output = await render(parse(input));
